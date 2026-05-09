@@ -20,7 +20,7 @@ import type {
   ErrorResponse,
 } from '../types/api';
 
-const API_BASE_URL = 'http://localhost:3000/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
 
 function getAuthToken(): string | null {
   return localStorage.getItem('authToken');
@@ -37,9 +37,9 @@ function clearAuthToken() {
 async function apiRequest<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const url = `${API_BASE_URL}${endpoint}`;
   const token = getAuthToken();
-  const headers: HeadersInit = {
+  const headers: Record<string, string> = {
     'Content-Type': 'application/json',
-    ...options.headers,
+    ...(options.headers as Record<string, string>),
   };
   if (token) {
     headers.Authorization = `Bearer ${token}`;
