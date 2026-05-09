@@ -1,13 +1,13 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  Inbox, 
-  CalendarPlus, 
-  ClipboardCheck, 
-  Monitor, 
-  Users, 
-  BarChart3, 
+import {
+  LayoutDashboard,
+  Inbox,
+  CalendarPlus,
+  ClipboardCheck,
+  Monitor,
+  Users,
+  BarChart3,
   LogOut,
   Wrench,
   Menu,
@@ -15,6 +15,7 @@ import {
   LucideIcon
 } from 'lucide-react';
 import { cn } from '../lib/utils';
+import { getAuthToken, clearAuthToken } from '../services/api';
 
 interface NavItem {
   name: string;
@@ -40,7 +41,14 @@ export default function DashboardLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useNavigate();
 
+  useEffect(() => {
+    if (!getAuthToken()) {
+      navigate('/');
+    }
+  }, [navigate]);
+
   const handleLogout = () => {
+    clearAuthToken();
     navigate('/');
   };
 
